@@ -11,4 +11,5 @@ The first release.
 - Music by an emulated OPL2 chip, and the sound effects.
 - The badge's keyboard, or a USB keyboard, gamepad or mouse.
 - Saved games, high scores and settings on the SD card, in `/tyrian/saves`.
+  Save between levels: `Options`, `Save` in the `Game Menu`.
 - Not in this release: the network game.

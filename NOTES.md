@@ -91,13 +91,19 @@ The screens for no card, a missing file and the files of 2.1 were drawn on a PC
 from `main/main.c` with stand-ins for the BSP: right, and each waits for a key
 and then starts the launcher; with all files the game starts.
 
+Played by hand by the owner on 26 December 2026, with the installed release
+build. They did not find Save (it is in `Options` of the `Game Menu` between
+levels, not in the level's Esc menu; the README says so now) and did not report
+on sound. Saving and loading were tested by script on the badge, the gamepad by
+script on the PC; a real gamepad was not tested.
+
 Installed: the release build, 751424 bytes, 12 pages, crc32 0x8911efd5. No
 `script.txt`, no `args.txt`, no saves on the card. `log.txt`, `log.old.txt` and
 `profile.bin` of the debug build are still in `/sd/tyrian`; they do nothing.
 
 Not tested on the badge: the screens for missing data and for 2.1 data, the
 Christmas question, the demos, a long run, the end of a level, episodes 1, 2, 3
-and 5, real keys, a USB pad, the real power button. Audio underruns are not
+and 5, a USB pad, the real power button. Audio underruns are not
 counted.
 
 The test engine for 2.1 data: `git clone

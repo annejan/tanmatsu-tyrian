@@ -28,6 +28,21 @@ So `/tyrian/tyrian1.lvl` must be on the card, not `/tyrian/tyrian2000/...`.
 When a file is missing, the app says which one and goes back to the
 launcher.
 
+## Saving
+
+You save between levels, not in a level:
+
+1. In the `Game Menu` (the screen with your ship, before each level), choose
+   `Options`, then `Save`. Alt+S does the same.
+2. Choose a slot, type a name, press Enter, and Enter again for `OK`.
+
+To go on later: `Load Game` in the title menu, or `Options`, `Load` in the
+`Game Menu` (Alt+L).
+
+The menu that Esc opens in a level has no `Save`. The game also saves by itself
+at the start of each level, in the slot `LAST LEVEL`. `1 Player Timed Battle`
+has no `Game Menu` and no saved games.
+
 Saved games, high scores and settings go into `/tyrian/saves`. To keep them,
 copy that folder.
 
@@ -58,7 +73,8 @@ asks if you want its Christmas mode.
 | Start | menu |
 | Back | pause |
 
-A USB keyboard and a USB mouse on the USB-A port work too.
+A USB keyboard or a USB mouse on the USB-A port can be used too. The gamepad was
+tested with simulated input only, not yet with a real one.
 
 ## Picture
 
