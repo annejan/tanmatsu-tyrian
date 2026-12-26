@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+The first release.
+
+- Tyrian 2000 with the files of the GOG release, on OpenTyrian2000: five
+  episodes, the full game, arcade mode and the demos.
+- The game's own speed, about 35 pictures a second, on the 800x480 panel as
+  4:3. Other sizes are in Setup, Graphics.
+- Music by an emulated OPL2 chip, and the sound effects.
+- The badge's keyboard, or a USB keyboard, gamepad or mouse.
+- Saved games, high scores and settings on the SD card, in `/tyrian/saves`.
+- Not in this release: the network game.

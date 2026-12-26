@@ -4,8 +4,9 @@
 the vertical shoot-em-up Tyrian 2000 (Eclipse Productions, 1999), on the
 [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4, 800x480, no GPU).
 
-**Status:** in development. Runs on the badge at full speed in scripted runs;
-not yet played by hand.
+**Status:** version 0.1.0. The game runs on the badge at its own speed, about 35
+pictures a second, with music, effects and saved games. `NOTES.md` has what was
+tested and measured.
 
 You need the files of the game. The app and this repository contain no game
 data.
@@ -15,12 +16,15 @@ data.
 Copy the files of Tyrian 2000 into the folder `/tyrian` on the SD card. The
 names may be in upper or lower case.
 
-- **From GOG:** install the game on a PC, or unpack the installer with
-  `innoextract setup_tyrian_2000*.exe`. Copy all files from the folder that
-  has `tyrian1.lvl` in it.
+- **From GOG** (https://www.gog.com/game/tyrian_2000): install the game on a
+  PC, or unpack the Windows installer with `innoextract setup_tyrian_2000*.exe`.
+  Copy the files that are next to `TYRIAN1.LVL`. The folders `DOSBOX`,
+  `TyrianFunDoc` and `Shipedit` and the `.exe` files are not needed: the game
+  reads 78 files, 11 MB.
 - **Tyrian 2.1 does not work.** The older freeware release has the same file
   names but other contents. The app tells you when it finds them.
 
+So `/tyrian/tyrian1.lvl` must be on the card, not `/tyrian/tyrian2000/...`.
 When a file is missing, the app says which one and goes back to the
 launcher.
 
@@ -41,7 +45,8 @@ copy that folder.
 | Volume keys | volume |
 | Power button | save the settings and leave the game |
 
-You can change the game's keys in its own Setup menu.
+You can change the game's keys in its own Setup menu. In December the game first
+asks if you want its Christmas mode.
 
 | USB gamepad | Does |
 |---|---|

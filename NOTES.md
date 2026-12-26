@@ -26,7 +26,7 @@ its OPL tables and the screens moved to PSRAM by hand; `fltype` stayed
 
 ## Data
 
-- Tyrian 2000: the owner's GOG installer, 3.01, unpacked with `innoextract` in
+- Tyrian 2000: the GOG installer, 3.01, unpacked with `innoextract` in
   `gamedata/gog`; the game's files with lower-case names in
   `gamedata/tyrian2000`. The files that the engine opens are 78, 11.2 MB:
   `gamedata/badge-slot/tyrian`.
@@ -86,6 +86,10 @@ its OPL tables and the screens moved to PSRAM by hand; `fltype` stayed
 The rate is a little above 34.8: the engine cuts its 28.75 ms to whole
 milliseconds (35.7), and `vTaskDelay()` can end up to 1 ms early. The music has
 its own clock.
+
+The screens for no card, a missing file and the files of 2.1 were drawn on a PC
+from `main/main.c` with stand-ins for the BSP: right, and each waits for a key
+and then starts the launcher; with all files the game starts.
 
 Installed: the release build, 751424 bytes, 12 pages, crc32 0x8911efd5. No
 `script.txt`, no `args.txt`, no saves on the card. `log.txt`, `log.old.txt` and
