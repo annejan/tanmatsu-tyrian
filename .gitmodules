@@ -1,0 +1,6 @@
+[submodule "port-kit"]
+	path = port-kit
+	url = https://github.com/annejan/tanmatsu-port-kit
+[submodule "components/tyrian/opentyrian2000"]
+	path = components/tyrian/opentyrian2000
+	url = https://github.com/KScl/opentyrian2000

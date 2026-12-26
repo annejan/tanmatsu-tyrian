@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# The engine's static data without start values goes to PSRAM. The sound's
+# (the mixer, the OPL emulator and the music player) and the port's own stay
+# in internal RAM: the audio task uses them.
+
+[scheme:ty_extram_bss]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:tyrian]
+archive: libtyrian.a
+entries:
+    if ESP_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        * (ty_extram_bss)
+        opl (default)
+        loudness (default)
+        lds_play (default)
+        palette (default)
+        ty_sdl (default)
+        ty_files (default)
+        ty_script (default)
+        ty_video (default)
+        ty_input (default)
+        ty_tanmatsu (default)
+        usb_mouse (default)

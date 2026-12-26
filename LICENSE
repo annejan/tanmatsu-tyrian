@@ -1,0 +1,60 @@
+Tyrian 2000 (OpenTyrian2000) for Tanmatsu
+=========================================
+
+This app is built from OpenTyrian2000
+(https://github.com/KScl/opentyrian2000), a free port of the engine of the
+DOS game Tyrian 2000 (Eclipse Productions, World Tree Games, 1999). It needs
+the data of the original game, which is not part of this app. The parts have
+these licences. LICENSES/ has every licence text; REUSE.toml and the SPDX
+header of each source file say which file is under which.
+
+The app as a whole is under the GNU General Public License, version 3 or
+later (LICENSES/GPL-3.0-or-later.txt): OpenTyrian2000 is under version 2 or
+later, and the Apache-2.0 parts of ESP-IDF can be combined with version 3
+only. Each part keeps its own licence.
+
+1. OpenTyrian2000 (components/tyrian/opentyrian2000, a git submodule at
+   aad5aca) is copyright (C) 2007-2009 The OpenTyrian Development Team and
+   (C) 2022 Kaito Sinclaire, under the GNU General Public License, version 2
+   or later (the header of each file). It has parts by others, and these are
+   in the app:
+   - src/opl.c and opl.h, the OPL2 emulator: copyright (C) 2002-2010 The
+     DOSBox Team, originally based on ADLIBEMU.C, copyright (C) 1998-2001
+     Ken Silverman, under the GNU Lesser General Public License, version 2.1
+     or later.
+   - src/mtrand.c: copyright (C) 1997-2004 Makoto Matsumoto, Takuji
+     Nishimura and Eric Landry, under the 3-clause BSD licence.
+   The build changes a copy of three files (components/tyrian/sources.cmake):
+   opentyr.c, opl.c and tyrian2.c. The hqNx, Scale2x and other scalers and
+   the network code are not in the app.
+
+2. tanmatsu-port-kit (port-kit, a git submodule) is copyright (c) 2026
+   Anne Jan Brouwer. The SPDX header of each of its files gives the
+   licence: MIT, BSD-2-Clause, or Unlicense OR CC0-1.0.
+
+3. The Tanmatsu port (main, host, components/tyrian/port and shim, the
+   build files and tools) is copyright (c) 2026 Anne Jan Brouwer;
+   components/tyrian/port/ty_video.c also has parts of OpenTyrian. The SPDX
+   header of each file gives its licence: GPL-3.0-or-later,
+   GPL-2.0-or-later, MIT or CC0-1.0. The icons are original art, under the
+   MIT licence.
+
+4. The app binary also has these libraries in it. They are not in this
+   repository: the build gets them from ESP-IDF and from the component
+   registry (dependencies.lock has the versions).
+   - ESP-IDF v6.0.2 and the Espressif components for USB and the display
+     panel: copyright (c) Espressif Systems (Shanghai) CO LTD, under the
+     Apache License, version 2.0. ESP-IDF has parts by others, under their
+     own licences: see "Copyrights and Licenses" in its documentation.
+   - badge-bsp and the Nicolai Electronics drivers for the audio codec, the
+     panel and the coprocessor: copyright (c) 2025 Nicolai Electronics,
+     badge-bsp also (c) 2024 Orange-Murker, under the MIT licence.
+   - hid-host: copyright (c) 2026 Anne Jan Brouwer, under the MIT licence.
+   - pax-gfx: copyright (c) 2021-2026 Julian Scheffers, under the MIT
+     licence.
+   - bmi270: copyright (c) 2025 Nicolai Electronics and (c) 2023 Bosch
+     Sensortec GmbH, under the BSD 3-Clause licence.
+
+Tyrian is a trademark of its owner. This port is not made, endorsed or
+supported by the owners of the game or by the OpenTyrian and OpenTyrian2000
+developers.
