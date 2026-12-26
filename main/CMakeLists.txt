@@ -19,3 +19,6 @@ idf_component_register(
 if(TY_RELEASE)
 	target_compile_definitions(${COMPONENT_LIB} PRIVATE TY_RELEASE=1)
 endif()
+if(TY_TEST_ENGINE)
+	target_compile_definitions(${COMPONENT_LIB} PRIVATE TY_TEST_ENGINE=1)
+endif()

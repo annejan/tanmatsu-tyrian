@@ -147,7 +147,7 @@ static const char* missing_file(void) {
 
 // Tyrian 2.1, the older freeware release, has the same file names. Its
 // sound file has 29 effects, that of Tyrian 2000 has 31.
-static bool is_old_tyrian(void) {
+static bool __attribute__((unused)) is_old_tyrian(void) {
     uint8_t count[2] = {0, 0};
     FILE*   f        = fopen(TY_GAME_DIR "/tyrian.snd", "rb");
     if (f != NULL) {
@@ -222,10 +222,12 @@ void app_main(void) {
         return;
     }
 
+#ifndef TY_TEST_ENGINE
     if (is_old_tyrian()) {
         fatal_message("These are the files of Tyrian 2.1.\n\nThis game needs the files of Tyrian 2000.\n\n" DATA_HELP);
         return;
     }
+#endif
 
     // For the engine's Christmas mode, which it offers in December.
     bsp_rtc_update_time();

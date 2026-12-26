@@ -48,6 +48,12 @@ endif
 
 IDF_PARAMS := -B $(BUILD) -DTY_RELEASE=$(RELEASE) -DDEVICE=$(DEVICE) -DSDKCONFIG_DEFAULTS="$(SDKCONFIG_DEFAULTS)" -DSDKCONFIG=$(SDKCONFIG) -DIDF_TARGET=$(IDF_TARGET)
 
+# TEST_ENGINE=<checkout of OpenTyrian>: a test build that plays the freeware
+# data of Tyrian 2.1 from /tyrian/test21 (NOTES.md).
+ifdef TEST_ENGINE
+IDF_PARAMS += -DTY_TEST_ENGINE=1 -DTY_ENGINE=$(TEST_ENGINE)
+endif
+
 export IDF_PATH
 export IDF_TOOLS_PATH
 export IDF_GITHUB_ASSETS
