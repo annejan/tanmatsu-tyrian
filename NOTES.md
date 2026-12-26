@@ -26,11 +26,12 @@ its OPL tables and the screens moved to PSRAM by hand; `fltype` stayed
 
 ## Data
 
-- Tyrian 2000: the owner's GOG installer had not arrived in `~/Downloads`
-  when this was written. Nothing was tested with that data.
-- OpenTyrian2000's README says that the Tyrian 2000 files are freeware too and
-  links them. Not downloaded: the task allowed the 2.1 files only.
-- Tests use the freeware Tyrian 2.1 files, linked from OpenTyrian's README, in
+- Tyrian 2000: the owner's GOG installer, 3.01, unpacked with `innoextract` in
+  `gamedata/gog`; the game's files with lower-case names in
+  `gamedata/tyrian2000`. The files that the engine opens are 78, 11.2 MB:
+  `gamedata/badge-slot/tyrian`.
+- Without these files, the tests used the older ones:
+  the freeware Tyrian 2.1 files, linked from OpenTyrian's README, in
   `gamedata/tyrian21` (git-ignored). They need the older engine: OpenTyrian at
   967c12e, whose code is close to OpenTyrian2000's, with this port's
   unchanged `port/` and `shim/`:
@@ -46,36 +47,43 @@ its OPL tables and the screens moved to PSRAM by hand; `fltype` stayed
 | 15 minutes of game time with nobody there (title and the 5 demos), address and undefined-behaviour checks on | no finding, 25870 pictures |
 | Settings after a quit | written, read again at the next start |
 | OPL `float` against `double`, 100 s of title, shop and level music with effects | level in each 0.1 s: median difference 0.00001 dB, largest 0.11 dB |
-
 | Game controller by script: menus, start of a level, fire | right |
 | One hour of game time, address checks on, `--constant` | no finding, 107036 pictures |
 | Instructions, 100 s of title, shop and level 1 (callgrind) | 94 million a second of game; `adlib_getsample` and the operators 53%, background 26%, palette to RGB565 12% |
 | Release build | 752112 bytes, 12 pages of AppFS |
 
-With OpenTyrian2000 itself, 2.1 data and a sound file made longer to 31
-entries: it starts, shows its logos and ends with the engine's own error at the
-level data, as expected. All further play with this engine needs the real files.
+## Measurements on the PC (OpenTyrian2000, Tyrian 2000 data, address and undefined-behaviour checks on)
+
+| What | Result |
+|---|---|
+| Episodes 1 to 5, first level of each, by script | all start and play, no finding |
+| Save in slot 1, quit, start again, load, play | right: name, episode 4 and money are back |
+| Gamepad by script: menus, move left, right and up in a level, fire | right |
+| Christmas mode: the question, Yes, a level | no finding |
+| Quit from the title | ends with status 0 |
+| One hour of game time, title and the 5 demos | no finding, 101949 pictures |
 
 ## State on 26 December 2026
 
-The app has never run on the badge: another worker held it, and it waited for a
-restart by hand. All numbers above are from the PC.
+The app has never run on the badge.
 
-Next, in this order:
+`gamedata/badge-slot` (git-ignored) has all for the badge:
 
-1. Badge, test build: `build/test21/application.bin` (slug
-   `com.annejan.tyrian`), the files of `gamedata/card-test21/test21` in
-   `/sd/tyrian/test21` (6.6 MB, with `script.txt` and `args.txt`; 130 s, then it
-   quits by itself). Look at frames a second (34.8 wanted in a level), the
-   sound's ms/s, internal RAM, stack, the pictures, the way out.
-2. PC: unpack the GOG installer into `gamedata/tyrian2000`, run
-   `build-host/tyhost` (checks on) with `gamedata/s2.txt`, `idle.txt`, episode 5.
-3. Badge: the release build with the real files; the screens for missing data and
-   for 2.1 data; a long run. Then remove `/sd/tyrian/test21` and any
-   `script.txt`.
+| File | To |
+|---|---|
+| `tyrian/*` (78 files, 11.2 MB) | `/sd/tyrian` |
+| `args.txt` (`--no-xmas`) | `/sd/tyrian/args.txt`, for scripted runs only |
+| `script-1-play.txt`, `-2-save`, `-3-load` | `/sd/tyrian/script.txt`, one at a time |
+| `debug.bin`, `release.bin` | AppFS, `com.annejan.tyrian` |
 
-The test engine: `git clone https://github.com/opentyrian/opentyrian`, then
-`git checkout 967c12e`.
+Order: files and debug build with script 1 (130 s; frames a second, sound ms/s,
+memory, stack, pictures, way out); release build with scripts 2 and 3; a run
+without a script for the demos; the screens for missing data and for 2.1 data.
+Then remove `args.txt`, `script.txt` and the saves of the test, and leave the
+release build.
+
+The test engine for 2.1 data: `git clone
+https://github.com/opentyrian/opentyrian`, then `git checkout 967c12e`.
 
 ## Lessons for the skill
 
