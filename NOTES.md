@@ -63,24 +63,38 @@ its OPL tables and the screens moved to PSRAM by hand; `fltype` stayed
 | Quit from the title | ends with status 0 |
 | One hour of game time, title and the 5 demos | no finding, 101949 pictures |
 
-## State on 26 December 2026
+## Badge, first slot, 26 December 2026 (scripted, nobody at the badge)
 
-The app has never run on the badge.
-
-`gamedata/badge-slot` (git-ignored) has all for the badge:
-
-| File | To |
+| Run | Result |
 |---|---|
-| `tyrian/*` (78 files, 11.2 MB) | `/sd/tyrian` |
-| `args.txt` (`--no-xmas`) | `/sd/tyrian/args.txt`, for scripted runs only |
-| `script-1-play.txt`, `-2-save`, `-3-load` | `/sd/tyrian/script.txt`, one at a time |
-| `debug.bin`, `release.bin` | AppFS, `com.annejan.tyrian` |
+| Debug, first build | Title in 23 s, then `Stack protection fault` in `JE_loadMap()`: 76 KB of local arrays, the stack had 64 KB. Now 192 KB. |
+| Debug, 130 s | Title, menus, episode 4 level 1, death, quit by the power button's way: right, seen in dumped pictures |
+| Release, 52 s | Save in slot 1, quit |
+| Release, 48 s | Started again: the saved game is in the list, loads, and its level plays |
 
-Order: files and debug build with script 1 (130 s; frames a second, sound ms/s,
-memory, stack, pictures, way out); release build with scripts 2 and 3; a run
-without a script for the demos; the screens for missing data and for 2.1 data.
-Then remove `args.txt`, `script.txt` and the saves of the test, and leave the
-release build.
+| Measured | Value |
+|---|---|
+| Pictures a second in the level | 33.1 to 37.0 in 5 s windows, most about 36.5 |
+| Game's core idle in the level | 82% to 92% |
+| Palette to RGB565 | 1.7 ms a frame |
+| Sound | 130 to 252 ms a second; worst block 5.4 ms of the 11.6 ms it may take; 570 ms/s and 8.4 ms before the constants of `opl.c` were `float` too |
+| Free internal RAM, least | 97 KB debug, 118 KB release |
+| Free PSRAM, least | 24.1 MB debug, 24.7 MB release |
+| Stack of the game, least left | 116 KB of 192 KB |
+| Microphone | -45 dBFS in the level, -51 dBFS just after the crash (quiet) |
+
+The rate is a little above 34.8: the engine cuts its 28.75 ms to whole
+milliseconds (35.7), and `vTaskDelay()` can end up to 1 ms early. The music has
+its own clock.
+
+Installed: the release build, 751424 bytes, 12 pages, crc32 0x8911efd5. No
+`script.txt`, no `args.txt`, no saves on the card. `log.txt`, `log.old.txt` and
+`profile.bin` of the debug build are still in `/sd/tyrian`; they do nothing.
+
+Not tested on the badge: the screens for missing data and for 2.1 data, the
+Christmas question, the demos, a long run, the end of a level, episodes 1, 2, 3
+and 5, real keys, a USB pad, the real power button. Audio underruns are not
+counted.
 
 The test engine for 2.1 data: `git clone
 https://github.com/opentyrian/opentyrian`, then `git checkout 967c12e`.
@@ -103,3 +117,13 @@ https://github.com/opentyrian/opentyrian`, then `git checkout 967c12e`.
 - `pgrep -f <text>` in a wait loop finds the loop's own shell and never ends.
   Wait on the build's log or on the background task. Source: this session.
   Badge: no. Belongs: unattended.md.
+- The P4's stack guard stops a big frame at once: an old DOS engine can put a
+  whole 320x200 screen on the stack (`JE_loadMap()`, 76 KB). Look for large
+  local arrays before choosing the stack, or build with `-Wframe-larger-than`.
+  A PC run does not show it. Source: badge crash record. Badge: yes. Belongs:
+  symptoms/3-crash-at-load.md.
+- `#define fltype float` was not enough: a comparison with a plain constant
+  (`amp > 0.00000001`) stays `double`. `-fsingle-precision-constant` for that
+  one file took the OPL mixer from 570 to 250 ms a second. Look for
+  `__muldf3` and other `df` calls in the disassembly. Source:
+  `components/tyrian/CMakeLists.txt`. Badge: yes. Belongs: audio.md.

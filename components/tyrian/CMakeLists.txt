@@ -30,6 +30,9 @@ endif()
 # Upstream's code is not ours to fix: no warnings for it. -fcommon: some of
 # its globals are in two files.
 set_property(SOURCE ${TY_SRCS} ${TY_CHANGED_SRCS} ${TY_ENGINE_PORT_SRCS} APPEND PROPERTY COMPILE_OPTIONS ${TY_ENGINE_OPTIONS})
+# Constants as float too: the OPL emulator compares with one for each sample
+# of each operator, and the P4 does `double` in software.
+set_property(SOURCE ${changed}/opl.c APPEND PROPERTY COMPILE_OPTIONS -fsingle-precision-constant)
 set_property(SOURCE ${changed}/opentyr.c APPEND PROPERTY COMPILE_DEFINITIONS main=opentyrian_main)
 
 if(TY_RELEASE)
