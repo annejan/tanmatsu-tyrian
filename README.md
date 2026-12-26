@@ -4,7 +4,7 @@
 the vertical shoot-em-up Tyrian 2000 (Eclipse Productions, 1999), on the
 [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4, 800x480, no GPU).
 
-**Status:** in development, not yet tested on the badge.
+**Status:** in development, tested on a PC, not yet on the badge.
 
 You need the files of the game. The app and this repository contain no game
 data.
