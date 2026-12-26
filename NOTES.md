@@ -47,3 +47,8 @@ its OPL tables and the screens moved to PSRAM by hand; `fltype` stayed
 | Settings after a quit | written, read again at the next start |
 | OPL `float` against `double`, 100 s of title, shop and level music with effects | level in each 0.1 s: median difference 0.00001 dB, largest 0.11 dB |
 
+| Game controller by script: menus, start of a level, fire | right |
+| One hour of game time, address checks on, `--constant` | no finding, 107036 pictures |
+| Instructions, 100 s of title, shop and level 1 (callgrind) | 94 million a second of game; `adlib_getsample` and the operators 53%, background 26%, palette to RGB565 12% |
+| Release build | 752112 bytes, 12 pages of AppFS |
+
