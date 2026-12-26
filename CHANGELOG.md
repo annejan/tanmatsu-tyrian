@@ -4,6 +4,8 @@
 
 - USB gamepad: when another USB device, such as a mouse, was unplugged, a
   gamepad that stayed plugged in did nothing any more. Fixed.
+- F2 opens Save and F3 opens Load in the `Game Menu` between the levels. F3 also
+  opens `Load Game` in the title menu. In a level both show where to save.
 - The game writes to `/tyrian/saves/usb.txt` what it finds in the USB port.
   If a gamepad does not work, that file says what the badge saw.
 

@@ -4,7 +4,7 @@
 the vertical shoot-em-up Tyrian 2000 (Eclipse Productions, 1999), on the
 [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4, 800x480, no GPU).
 
-**Status:** version 0.1.0. The game runs on the badge at its own speed, about 35
+**Status:** version 0.1.1. The game runs on the badge at its own speed, about 35
 pictures a second, with music, effects and saved games. `NOTES.md` has what was
 tested and measured.
 
@@ -33,11 +33,11 @@ launcher.
 You save between levels, not in a level:
 
 1. In the `Game Menu` (the screen with your ship, before each level), choose
-   `Options`, then `Save`. Alt+S does the same.
+   `Options`, then `Save`. F2 does the same.
 2. Choose a slot, type a name, press Enter, and Enter again for `OK`.
 
 To go on later: `Load Game` in the title menu, or `Options`, `Load` in the
-`Game Menu` (Alt+L).
+`Game Menu`. F3 does the same in both menus.
 
 The menu that Esc opens in a level has no `Save`. The game also saves by itself
 at the start of each level, in the slot `LAST LEVEL`. `1 Player Timed Battle`
@@ -56,6 +56,8 @@ copy that folder.
 | Ctrl | left sidekick |
 | Alt (either one) | right sidekick |
 | P | pause |
+| F2 | save, in the `Game Menu` |
+| F3 | load, in the `Game Menu` and the title menu |
 | Esc | back; leave the level |
 | Volume keys | volume |
 | Power button | save the settings and leave the game |

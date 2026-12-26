@@ -92,9 +92,10 @@ from `main/main.c` with stand-ins for the BSP: right, and each waits for a key
 and then starts the launcher; with all files the game starts.
 
 Played by hand by the owner on 26 December 2026, with the installed release
-build. They did not find Save (it is in `Options` of the `Game Menu` between
-levels, not in the level's Esc menu; the README says so now) and did not report
-on sound. Saving and loading were tested by script on the badge, the gamepad by
+build: "arrows, space, w a d and s work . .   F2 doesn't seem to do anything just
+like F3. sounds and looks (and feels) great". So the keyboard, the picture, the
+sound and the feel are confirmed by hand for 0.1.0. They did not find Save (it is in `Options` of the `Game Menu` between
+levels, not in the level's Esc menu; the README says so now). Saving and loading were tested by script on the badge, the gamepad by
 script on the PC; a real gamepad was not tested.
 
 Installed: the release build, 751424 bytes, 12 pages, crc32 0x8911efd5. No
@@ -147,7 +148,21 @@ The release build has no log. 0.1.1 writes `saves/usb.txt`; its lines tell the
 cases apart: host not started, nothing in the port, a device without HID
 (XInput), a HID device without gamepad reports, a gamepad that reports.
 
+## F2 and F3 in 0.1.1
+
+Three changes in copies of the engine's files (`sources.cmake`): F2 and F3 join
+Alt+S and Alt+L in `game_menu.c`, F3 is `Load Game` in `tyrian2.c`, and a hint in
+a level is in `mainint.c`. Not in the shop's preview of a weapon: the ship holds a
+weapon there that is not paid yet, and Alt+S saves it like that. Not in the modes
+without a Save menu. By script on the PC, address checks on: F2, slot 1, a name,
+the end of the program, a new start, F3 in the title, load, the level plays;
+F2 in the shop does nothing; the hint goes away by itself. Not on the badge.
+
 ## Lessons for the skill
+
+- The owner tries F2 and F3 for save and load in every port, because sibling ports
+  have them there. Give them that meaning, or show a hint where they cannot
+  work. Source: the play test of 0.1.0. Badge: yes. Belongs: input.md.
 
 - Do not use `badge_hid_state_t.device_connected` to ask if a pad is there: any
   USB device that is unplugged clears it, and a pad next to it goes dead. Use
