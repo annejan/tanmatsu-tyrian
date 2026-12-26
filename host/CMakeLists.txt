@@ -30,3 +30,19 @@ set_property(SOURCE ${TY_SRCS} ${TY_CHANGED_SRCS} ${TY_ENGINE_PORT_SRCS} APPEND 
 set_property(SOURCE ${CMAKE_BINARY_DIR}/changed/opentyr.c APPEND PROPERTY COMPILE_DEFINITIONS main=opentyrian_main)
 set_property(SOURCE ${TY_PORT_SRCS} host_platform.c APPEND PROPERTY COMPILE_OPTIONS -Wall -Wextra)
 target_link_libraries(tyhost PRIVATE Threads::Threads m)
+
+# The same, with the badge's own USB input code above a USB driver that is not
+# real (usb_sim.c). It needs managed_components: build for the badge once.
+set(ROOT ${CMAKE_CURRENT_LIST_DIR}/..)
+set(HID ${ROOT}/managed_components/badgeteam__hid-host)
+set(KIT_HID ${ROOT}/port-kit/components/tpk_badge_hid)
+if(EXISTS ${HID}/src/hid_layout.c)
+    set(USB_SRCS usb_sim.c ${ROOT}/components/tyrian/port/ty_input.c ${ROOT}/components/tyrian/port/usb_mouse.c
+        ${KIT_HID}/src/badge_hid_host.c ${KIT_HID}/src/badge_hid_drivers.c ${HID}/src/hid_layout.c ${HID}/src/hid_gamepad.c)
+    add_executable(tyhost_usb ${TY_SRCS} ${TY_CHANGED_SRCS} ${TY_ENGINE_PORT_SRCS} ${TY_PORT_SRCS} host_platform.c ${USB_SRCS})
+    target_include_directories(tyhost_usb PRIVATE ${TY_INCS} stubs ${KIT_HID}/include ${HID}/include ${HID}/test_native
+        ${ROOT}/managed_components/badgeteam__badge-bsp ${ROOT}/managed_components/espressif__usb_host_hid/include)
+    target_compile_definitions(tyhost_usb PRIVATE TYHOST_USB BADGE_HID_NO_NAVIGATION)
+    # hid-host's test folder has an esp_log.h too: ours goes first.
+    target_link_libraries(tyhost_usb PRIVATE Threads::Threads m)
+endif()

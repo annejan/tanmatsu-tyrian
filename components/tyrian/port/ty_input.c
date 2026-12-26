@@ -178,7 +178,9 @@ static atomic_int  pad_x, pad_y;
 static void sample_pad(void) {
     badge_hid_state_t st;
     badge_hid_get_state(&st);
-    if (!st.device_connected || !st.gamepad_seen) {
+    // Not st.device_connected: that goes when any USB device goes, also the
+    // mouse next to a pad that stays. gamepad_seen is the pad's own.
+    if (!st.gamepad_seen) {
         atomic_store(&pad_now, 0);
         atomic_store(&pad_x, 0);
         atomic_store(&pad_y, 0);

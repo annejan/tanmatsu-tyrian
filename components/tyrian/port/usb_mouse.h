@@ -15,6 +15,9 @@ extern "C" {
 // Returns at once: the host starts a few seconds later, on a task of its own.
 void usb_mouse_start(void);
 
+// Before a restart: no more writing to usb.txt.
+void usb_mouse_stop_report(void);
+
 // What the mouse did since the last call. `buttons` has bit 0 for the left
 // button, bit 1 for the right and bit 2 for the middle. `changed` has the
 // same bits for the buttons that went down or up since the last call: a

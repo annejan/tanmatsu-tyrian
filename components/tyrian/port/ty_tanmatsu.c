@@ -71,6 +71,7 @@ static void __attribute__((noreturn)) quit_to_launcher(void) {
         tpk_display_present_wait_ms(500);
     }
     ty_input_stop();
+    usb_mouse_stop_report();
     if (badge_hid_deinit() == ESP_OK) {
         bsp_power_set_usb_host_boost_enabled(false);
     }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- USB gamepad: when another USB device, such as a mouse, was unplugged, a
+  gamepad that stayed plugged in did nothing any more. Fixed.
+- The game writes to `/tyrian/saves/usb.txt` what it finds in the USB port.
+  If a gamepad does not work, that file says what the badge saw.
+
 ## 0.1.0
 
 The first release.

@@ -109,7 +109,60 @@ counted.
 The test engine for 2.1 data: `git clone
 https://github.com/opentyrian/opentyrian`, then `git checkout 967c12e`.
 
+## The gamepad in 0.1.0 (26 December 2026)
+
+The owner tried a USB controller in 0.1.0: "controller not working yet in
+Tyrian". The same controller works in PicoDrive 0.1.0.
+
+`host/usb_sim.c` stands in for FreeRTOS and Espressif's HID host driver, and
+plugs devices in and out by script. Above it run the kit's `badge_hid`,
+`hid-host`, `usb_mouse.c`, `ty_input.c` and the engine as on the badge.
+`host/test_pad.sh` with raw reports:
+
+| Case | 0.1.0 | 0.1.1 |
+|---|---|---|
+| Stadia pad: before the start, after it, out and in again | works | works |
+| DualShock 4, Xbox pad in HID mode, after the start | works | works |
+| Mouse out, then the pad in; mouse and pad together | works | works |
+| Mouse and pad in, then the mouse out | **pad dead** | works |
+| Xbox pad in XInput mode | nothing | nothing |
+
+The dead pad: `sample_pad()` asked for `device_connected`, and `badge_hid` clears
+that when any device goes. PicoDrive has the same condition, so this is a real
+fault but **not shown to be the owner's**.
+
+The same in Tyrian and PicoDrive, so not the cause: the kit's commit
+(c2030ba), `badge_hid`, the sources of `hid-host`, `usb_host_hid`, the USB
+settings of the sdkconfig, core and priority of the USB tasks. Looked at and
+ruled out: the saved `opentyrian.cfg` after Quit, one look for joysticks at the
+start (the port always reports one), the Christmas question, the demo, `atomic_*`
+variables in PSRAM (they are in internal RAM), waits in ticks in the USB
+driver (it converts from milliseconds).
+
+Differences that a PC cannot test: the USB host starts 3 s after the game
+instead of at once, and FreeRTOS runs at 1000 Hz instead of 100 Hz. Descent 2 has
+the same 3 s. A mouse worked in Tyrian on the badge with both.
+
+The release build has no log. 0.1.1 writes `saves/usb.txt`; its lines tell the
+cases apart: host not started, nothing in the port, a device without HID
+(XInput), a HID device without gamepad reports, a gamepad that reports.
+
 ## Lessons for the skill
+
+- Do not use `badge_hid_state_t.device_connected` to ask if a pad is there: any
+  USB device that is unplugged clears it, and a pad next to it goes dead. Use
+  `gamepad_seen`, which only the pad's own unplugging clears. PicoDrive has this
+  too (`main/main.c`). Source: `host/test_pad.sh`, mouse_leaves. Badge: no.
+  Belongs: input.md.
+- Test a pad from the raw report, not from the platform layer: Espressif's HID
+  host driver has about ten calls to stand in for, and the kit's `badge_hid` and
+  `hid-host` then run on the PC as they are, with the descriptors of
+  `hid-host/test_native`. Source: `host/usb_sim.c`. Badge: no. Belongs:
+  input.md.
+- A release build without a log cannot say why a controller does nothing. Write
+  the USB port's state to a small file on the card. `usb_host_lib_info()` counts
+  devices that the HID driver does not report, such as XInput pads. Source:
+  `components/tyrian/port/usb_mouse.c`. Badge: no. Belongs: input.md.
 
 - Two engines for one game family can read different data only: OpenTyrian plays
   Tyrian 2.1, OpenTyrian2000 plays Tyrian 2000. The first word of `tyrian.snd`

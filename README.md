@@ -73,8 +73,18 @@ asks if you want its Christmas mode.
 | Start | menu |
 | Back | pause |
 
-A USB keyboard or a USB mouse on the USB-A port can be used too. The gamepad was
-tested with simulated input only, not yet with a real one.
+A USB keyboard or a USB mouse on the USB-A port can be used too.
+
+The gamepad must be a standard USB HID gamepad, such as a Stadia Controller or a
+DualShock 4. Xbox controllers, and other controllers in XInput mode, are not:
+the badge does not see them. If the controller has a switch or a button
+combination for another mode (DirectInput, Android), try that. You can plug it in
+before or after the start; the game looks at the port from a few seconds after
+the start. Gamepads were tested on a PC with their USB reports, not yet with a
+real one on the badge.
+
+If a gamepad does nothing, play for a moment, leave the game and look in
+`/tyrian/saves/usb.txt` on the SD card: it says what the badge saw in the port.
 
 ## Picture
 
@@ -99,7 +109,8 @@ it and which lines the build changes in a copy. `components/tyrian/shim` and
 `port` stand in for SDL 2: no SDL is built.
 
 `host/` builds the same engine and port for a PC without a window: input comes
-from a script, pictures and sound go to files. `NOTES.md` has the decisions
+from a script, pictures and sound go to files. `host/test_pad.sh` tests
+gamepads with raw USB reports through the badge's own USB code. `NOTES.md` has the decisions
 and the measurements.
 
 ## Licence

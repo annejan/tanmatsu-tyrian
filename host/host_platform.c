@@ -10,6 +10,9 @@
 // The saves go to the output folder. The script: port/ty_script.h.
 // TYHOST_FAST=1: the clock is not the PC's but jumps over every wait, so a
 // long run takes seconds. The sound is then made on the game's thread.
+//
+// tyhost_usb is the same with the badge's own USB input code (usb_sim.c). It
+// needs the PC's clock.
 
 #include <pthread.h>
 #include <stdio.h>
@@ -22,6 +25,10 @@
 #include "ty_engine.h"
 #include "ty_platform.h"
 #include "ty_script.h"
+#ifdef TYHOST_USB
+#include "ty_input.h"
+#include "usb_sim.h"
+#endif
 
 static const char*      out_dir;
 static uint32_t         run_ms = 10000;
@@ -133,11 +140,19 @@ bool typ_poll(typ_event_t* ev) {
     if (now >= run_ms || ty_script_ended()) {
         finish();
     }
+#ifdef TYHOST_USB
+    return ty_script_poll(now, ev) || ty_input_poll(ev);
+#else
     return ty_script_poll(now, ev);
+#endif
 }
 
 void typ_pad(typ_pad_t* out) {
+#ifdef TYHOST_USB
+    ty_input_pad(out);  // the script's "pad" lines are reports of the USB device
+#else
     *out = (typ_pad_t){ty_script_pad(), 0, 0};
+#endif
 }
 
 bool typ_audio_start(typ_audio_fill_t fill) {
@@ -192,6 +207,11 @@ int main(int argc, char* argv[]) {
     run_ms = (uint32_t)(atof(argv[3]) * 1000);
     int at = 4;
     if (at < argc && strcmp(argv[at], "--") != 0) {
+#ifdef TYHOST_USB
+        if (!usb_sim_start(argv[at], typ_ticks_ms)) {
+            return 2;
+        }
+#endif
         if (!ty_script_load(argv[at++])) {
             fprintf(stderr, "no script\n");
             return 2;
