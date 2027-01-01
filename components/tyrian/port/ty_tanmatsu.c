@@ -40,7 +40,6 @@ _Static_assert(TPK_AUDIO_SAMPLE_RATE == TYP_AUDIO_RATE, "set CONFIG_TPK_AUDIO_SA
 static const char TAG[] = "tyrian";
 
 #define GAME_STACK       (192 * 1024)  // JE_loadMap() alone has 76 KB of local arrays
-#define START_VOLUME     100   // the scale is in decibels: 60 is hardly heard
 #define LEAVE_TIMEOUT_MS 3000  // how long the game gets to stop after the power button
 
 static ty_fatal_fn  show_error;
@@ -325,7 +324,6 @@ void typ_pad(typ_pad_t* out) {
 }
 
 bool typ_audio_start(typ_audio_fill_t fill) {
-    tpk_audio_set_volume(START_VOLUME);
     return tpk_audio_start(fill) == ESP_OK;
 }
 

@@ -4,7 +4,7 @@
 the vertical shoot-em-up Tyrian 2000 (Eclipse Productions, 1999), on the
 [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4, 800x480, no GPU).
 
-**Status:** version 0.1.1. The game runs on the badge at its own speed, about 35
+**Status:** version 0.1.2. The game runs on the badge at its own speed, about 35
 pictures a second, with music, effects and saved games. `NOTES.md` has what was
 tested and measured.
 
@@ -59,7 +59,7 @@ copy that folder.
 | F2 | save, in the `Game Menu` |
 | F3 | load, in the `Game Menu` and the title menu |
 | Esc | back; leave the level |
-| Volume keys | volume |
+| Volume keys | volume; the game starts at the launcher's |
 | Power button | save the settings and leave the game |
 
 You can change the game's keys in its own Setup menu. In December the game first
